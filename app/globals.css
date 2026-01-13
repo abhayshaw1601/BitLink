@@ -1,26 +1,74 @@
 @import "tailwindcss";
 
+@theme {
+    --color-background: #09090b;
+    /* Zinc 950 */
+    --color-foreground: #fafafa;
+    /* Zinc 50 */
+    --color-primary: #ffffff;
+    /* White */
+    --color-primary-hover: #e4e4e7;
+    /* Zinc 200 */
+    --font-sans: var(--font-geist-sans);
+    --font-mono: var(--font-geist-mono);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+    --background: #09090b;
+    --foreground: #fafafa;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    color: var(--foreground);
+    background: var(--background);
+    font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+/* Professional Card Utilities */
+.glass {
+    background: rgba(24, 24, 27, 0.7);
+    /* Zinc 900 with opacity */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(161, 161, 170, 0.1);
+    /* Zinc 400 */
+}
+
+.glass-card {
+    background: #18181b;
+    /* Zinc 900 */
+    border: 1px solid rgba(82, 82, 91, 0.3);
+    /* Zinc 600 slightly */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* Animations */
+@keyframes blob {
+    0% {
+        transform: translate(0px, 0px) scale(1);
+    }
+
+    33% {
+        transform: translate(30px, -50px) scale(1.1);
+    }
+
+    66% {
+        transform: translate(-20px, 20px) scale(0.9);
+    }
+
+    100% {
+        transform: translate(0px, 0px) scale(1);
+    }
+}
+
+.animate-blob {
+    animation: blob 10s infinite;
+}
+
+.animation-delay-2000 {
+    animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+    animation-delay: 4s;
 }
