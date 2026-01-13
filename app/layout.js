@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "bitlinks",
+  title: "BitNode",
   description: "Url shortner website",
 };
 

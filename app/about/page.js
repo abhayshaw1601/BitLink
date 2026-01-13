@@ -2,9 +2,7 @@ import Image from "next/image";
 
 export default function About() {
     return (
-        <div className="min-h-screen pt-24 px-6 md:px-20 bg-zinc-950 text-white relative overflow-hidden">
-            {/* Decorative elements */}
-            <div className="absolute top-20 right-0 w-[500px] h-[500px] bg-zinc-800/20 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+        <div className="min-h-screen pt-24 px-6 md:px-20 text-white relative overflow-hidden">
 
             <div className="max-w-4xl mx-auto">
                 <h1 className="text-4xl md:text-6xl font-bold mb-8 text-white">

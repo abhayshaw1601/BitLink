@@ -52,10 +52,7 @@ function Shorten() {
     }
 
     return (
-        <div className='min-h-screen pt-24 px-6 flex flex-col items-center justify-start bg-zinc-950 text-white relative overflow-hidden'>
-            {/* Background Gradients */}
-            <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-zinc-800/10 rounded-full blur-3xl -z-10"></div>
-            <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-zinc-800/10 rounded-full blur-3xl -z-10"></div>
+        <div className='min-h-screen pt-24 px-6 flex flex-col items-center justify-start relative overflow-hidden'>
 
             <div className='w-full max-w-xl flex flex-col items-center'>
                 <h1 className='text-4xl md:text-5xl font-bold text-center mb-8 text-white'>
@@ -69,6 +66,12 @@ function Shorten() {
                             type="text"
                             placeholder="https://example.com/very-long-url"
                             onChange={(e) => seturl(e.target.value)}
+                            onKeyDown={(e) => {
+                                if (e.key === "Enter") {
+                                    e.preventDefault();
+                                    generate();
+                                }
+                            }}
                             value={url}
                             className='w-full bg-zinc-950 border border-zinc-700 rounded-lg px-5 py-4 text-white focus:outline-none focus:ring-2 focus:ring-white transition-all placeholder-zinc-600'
                         />
@@ -80,6 +83,12 @@ function Shorten() {
                             type="text"
                             placeholder="my-link"
                             onChange={(e) => setShorturl(e.target.value)}
+                            onKeyDown={(e) => {
+                                if (e.key === "Enter") {
+                                    e.preventDefault();
+                                    generate();
+                                }
+                            }}
                             value={shorturl}
                             className='w-full bg-zinc-950 border border-zinc-700 rounded-lg px-5 py-4 text-white focus:outline-none focus:ring-2 focus:ring-white transition-all placeholder-zinc-600'
                         />
